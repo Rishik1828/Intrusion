@@ -1,0 +1,77 @@
+{
+    "ranking": [
+        {
+            "Model": "LightGBM",
+            "Macro F1": 0.9154,
+            "Balanced Acc": 0.9324,
+            "Accuracy": 0.9987,
+            "Weighted F1": 0.9987,
+            "Latency (ms)": 0.0117,
+            "Throughput (flows/s)": 85568.3,
+            "Train Time (s)": 123.9,
+            "Composite Score": 0.9445
+        },
+        {
+            "Model": "XGBoost",
+            "Macro F1": 0.8918,
+            "Balanced Acc": 0.9314,
+            "Accuracy": 0.9985,
+            "Weighted F1": 0.9986,
+            "Latency (ms)": 0.0058,
+            "Throughput (flows/s)": 171751.9,
+            "Train Time (s)": 474.0,
+            "Composite Score": 0.9353
+        },
+        {
+            "Model": "Random Forest",
+            "Macro F1": 0.8081,
+            "Balanced Acc": 0.8453,
+            "Accuracy": 0.9953,
+            "Weighted F1": 0.9965,
+            "Latency (ms)": 0.0026,
+            "Throughput (flows/s)": 383120.8,
+            "Train Time (s)": 73.8,
+            "Composite Score": 0.8756
+        },
+        {
+            "Model": "CatBoost",
+            "Macro F1": 0.6258,
+            "Balanced Acc": 0.9379,
+            "Accuracy": 0.9791,
+            "Weighted F1": 0.9852,
+            "Latency (ms)": 0.0011,
+            "Throughput (flows/s)": 937216.3,
+            "Train Time (s)": 65.4,
+            "Composite Score": 0.8274
+        },
+        {
+            "Model": "Stacking Ensemble",
+            "Macro F1": 0.6986,
+            "Balanced Acc": 0.6971,
+            "Accuracy": 0.9985,
+            "Weighted F1": 0.9984,
+            "Latency (ms)": 0.0,
+            "Throughput (flows/s)": 0.0,
+            "Train Time (s)": 0.0,
+            "Composite Score": 0.7883
+        },
+        {
+            "Model": "Deep Neural Network",
+            "Macro F1": 0.5057,
+            "Balanced Acc": 0.8811,
+            "Accuracy": 0.919,
+            "Weighted F1": 0.9349,
+            "Latency (ms)": 0.0108,
+            "Throughput (flows/s)": 92529.3,
+            "Train Time (s)": 1264.9,
+            "Composite Score": 0.7493
+        }
+    ],
+    "top_model": "LightGBM",
+    "evaluation_criteria_weights": {
+        "macro_f1": 0.4,
+        "balanced_accuracy": 0.3,
+        "accuracy": 0.2,
+        "latency_factor": 0.1
+    }
+}

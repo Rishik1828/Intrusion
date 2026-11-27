@@ -1,0 +1,15 @@
+{
+    "model": "lightgbm",
+    "n_trials": 15,
+    "optimization_time_sec": 211.06,
+    "best_val_macro_f1": 0.7908,
+    "best_hyperparameters": {
+        "num_leaves": 109,
+        "max_depth": 10,
+        "learning_rate": 0.050877003839538186,
+        "subsample": 0.6880012439700317,
+        "colsample_bytree": 0.6218714271035968,
+        "reg_alpha": 0.005484606905399727,
+        "reg_lambda": 0.32943302712104205
+    }
+}

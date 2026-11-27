@@ -1,0 +1,11 @@
+{
+    "model": "catboost",
+    "n_trials": 15,
+    "optimization_time_sec": 83.28,
+    "best_val_macro_f1": 0.7271,
+    "best_hyperparameters": {
+        "depth": 8,
+        "learning_rate": 0.040227420857549025,
+        "l2_leaf_reg": 3.1319737006612454
+    }
+}

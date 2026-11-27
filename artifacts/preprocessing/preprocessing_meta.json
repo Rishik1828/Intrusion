@@ -1,0 +1,55 @@
+{
+    "classification_mode": "multiclass",
+    "evaluation_protocol": "deduplicated_stratified",
+    "deduplication_summary": {
+        "raw_records": 2830743,
+        "exact_duplicates": 266021,
+        "conflicting_groups": 697,
+        "retained_records": 2564722,
+        "feature_count": 70,
+        "dropped_leakage_columns": [],
+        "dropped_constant_columns": [
+            "Bwd PSH Flags",
+            "Bwd URG Flags",
+            "Fwd Avg Bytes/Bulk",
+            "Fwd Avg Packets/Bulk",
+            "Fwd Avg Bulk Rate",
+            "Bwd Avg Bytes/Bulk",
+            "Bwd Avg Packets/Bulk",
+            "Bwd Avg Bulk Rate"
+        ]
+    },
+    "feature_count": 70,
+    "total_classes": 15,
+    "label_mapping": {
+        "0": "BENIGN",
+        "1": "Bot",
+        "2": "DDoS",
+        "3": "DoS GoldenEye",
+        "4": "DoS Hulk",
+        "5": "DoS Slowhttptest",
+        "6": "DoS slowloris",
+        "7": "FTP-Patator",
+        "8": "Heartbleed",
+        "9": "Infiltration",
+        "10": "PortScan",
+        "11": "SSH-Patator",
+        "12": "Web Attack - Brute Force",
+        "13": "Web Attack - Sql Injection",
+        "14": "Web Attack - XSS"
+    },
+    "splits": {
+        "train_samples": 1795305,
+        "val_samples": 384708,
+        "test_samples": 384709
+    },
+    "artifacts_saved": [
+        "data\\processed\\data_trees.npz",
+        "data\\processed\\data_dnn.npz",
+        "artifacts\\preprocessing\\scaler.joblib",
+        "artifacts\\preprocessing\\label_encoder.json",
+        "artifacts\\preprocessing\\imputation_medians.json",
+        "artifacts\\preprocessing\\feature_names.json",
+        "artifacts\\preprocessing\\class_weights.json"
+    ]
+}

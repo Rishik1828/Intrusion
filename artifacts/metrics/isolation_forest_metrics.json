@@ -1,0 +1,10 @@
+{
+    "model_name": "Isolation Forest (Anomaly Detector)",
+    "train_time_sec": 0.34,
+    "inference_time_sec": 2.9627,
+    "samples_calibrated": 50000,
+    "roc_auc": 0.8097,
+    "anomaly_precision": 0.699,
+    "anomaly_recall": 0.1108,
+    "anomaly_f1": 0.1913
+}

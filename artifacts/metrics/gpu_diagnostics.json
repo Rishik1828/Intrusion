@@ -1,0 +1,62 @@
+{
+    "timestamp": "2026-11-05 19:21:23",
+    "hardware": {
+        "cpu_physical_cores": 12,
+        "cpu_logical_cores": 16,
+        "system_ram_total_mb": 16068.74,
+        "system_ram_available_mb": 2479.8,
+        "nvidia_smi": {
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "driver_version": "581.95",
+            "total_vram_mb": 4096.0,
+            "used_vram_mb": 0.0,
+            "free_vram_mb": 3964.0,
+            "gpu_utilization_pct": 0.0,
+            "temperature_c": 53.0,
+            "power_draw_w": 18.16
+        }
+    },
+    "frameworks": {
+        "pytorch": {
+            "framework": "PyTorch",
+            "version": "2.3.1+cu118",
+            "cuda_available": true,
+            "success": true,
+            "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "matmul_time_sec": 1.0333,
+            "tested_vram_mb": 772.12
+        },
+        "xgboost": {
+            "framework": "XGBoost",
+            "success": true,
+            "version": "3.4.1",
+            "train_time_sec": 0.3376,
+            "device": "cuda",
+            "tree_method": "hist"
+        },
+        "catboost": {
+            "framework": "CatBoost",
+            "success": true,
+            "version": "1.2.7",
+            "train_time_sec": 1.2429,
+            "task_type": "GPU"
+        },
+        "lightgbm": {
+            "framework": "LightGBM",
+            "version": "4.5.0",
+            "success": true,
+            "active_device": "cpu",
+            "train_time_sec": 0.1406
+        }
+    },
+    "memory_optimization_rules": {
+        "vram_limit_mb": 4096,
+        "recommended_dnn_batch_size": 512,
+        "fallback_dnn_batch_size": 256,
+        "min_dnn_batch_size": 64,
+        "xgboost_max_bin": 128,
+        "catboost_gpu_ram_part": 0.7,
+        "mixed_precision_enabled": true,
+        "avoid_full_dataset_gpu_load": true
+    }
+}

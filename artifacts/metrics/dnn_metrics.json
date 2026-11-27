@@ -1,0 +1,118 @@
+{
+    "model_name": "Deep Neural Network (MLP)",
+    "device": "cuda:0",
+    "best_epoch": 28,
+    "train_time_sec": 1264.91,
+    "inference_time_sec": 4.1577,
+    "throughput_samples_per_sec": 92529.3,
+    "latency_ms_per_sample": 0.0108,
+    "accuracy": 0.919,
+    "balanced_accuracy": 0.8811,
+    "macro_f1": 0.5057,
+    "weighted_f1": 0.9349,
+    "classification_report": {
+        "BENIGN": {
+            "precision": 0.9999586106991343,
+            "recall": 0.9036583579312215,
+            "f1-score": 0.9493726637598914,
+            "support": 320827.0
+        },
+        "Bot": {
+            "precision": 0.032158590308370046,
+            "recall": 0.9965870307167235,
+            "f1-score": 0.06230662541342153,
+            "support": 293.0
+        },
+        "DDoS": {
+            "precision": 0.809807148584209,
+            "recall": 0.9993230224444097,
+            "f1-score": 0.8946386946386946,
+            "support": 19203.0
+        },
+        "DoS GoldenEye": {
+            "precision": 0.62749898000816,
+            "recall": 0.9967595593000648,
+            "f1-score": 0.7701552328492739,
+            "support": 1543.0
+        },
+        "DoS Hulk": {
+            "precision": 0.8191274106860575,
+            "recall": 0.9992672014810243,
+            "f1-score": 0.9002745057159734,
+            "support": 25928.0
+        },
+        "DoS Slowhttptest": {
+            "precision": 0.5728011825572801,
+            "recall": 0.9885204081632653,
+            "f1-score": 0.7253158633598502,
+            "support": 784.0
+        },
+        "DoS slowloris": {
+            "precision": 0.42741500269832705,
+            "recall": 0.9801980198019802,
+            "f1-score": 0.5952649379932357,
+            "support": 808.0
+        },
+        "FTP-Patator": {
+            "precision": 0.4551546391752577,
+            "recall": 0.9921348314606742,
+            "f1-score": 0.6240282685512367,
+            "support": 890.0
+        },
+        "Heartbleed": {
+            "precision": 0.3333333333333333,
+            "recall": 1.0,
+            "f1-score": 0.5,
+            "support": 1.0
+        },
+        "Infiltration": {
+            "precision": 0.010810810810810811,
+            "recall": 0.8,
+            "f1-score": 0.021333333333333333,
+            "support": 5.0
+        },
+        "PortScan": {
+            "precision": 0.7315681842643418,
+            "recall": 0.9978712471555458,
+            "f1-score": 0.8442167365315945,
+            "support": 13623.0
+        },
+        "SSH-Patator": {
+            "precision": 0.2892613283674736,
+            "recall": 0.9648033126293996,
+            "f1-score": 0.44508118433619864,
+            "support": 483.0
+        },
+        "Web Attack - Brute Force": {
+            "precision": 0.099,
+            "recall": 0.9,
+            "f1-score": 0.1783783783783784,
+            "support": 220.0
+        },
+        "Web Attack - Sql Injection": {
+            "precision": 0.01015228426395939,
+            "recall": 0.6666666666666666,
+            "f1-score": 0.02,
+            "support": 3.0
+        },
+        "Web Attack - XSS": {
+            "precision": 0.25,
+            "recall": 0.030612244897959183,
+            "f1-score": 0.05454545454545454,
+            "support": 98.0
+        },
+        "accuracy": 0.9190453043729157,
+        "macro avg": {
+            "precision": 0.43120316705044764,
+            "recall": 0.8810934601765956,
+            "f1-score": 0.5056607919604358,
+            "support": 384709.0
+        },
+        "weighted avg": {
+            "precision": 0.9615904912145563,
+            "recall": 0.9190453043729157,
+            "f1-score": 0.934937977128221,
+            "support": 384709.0
+        }
+    }
+}

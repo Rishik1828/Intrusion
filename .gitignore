@@ -1,0 +1,64 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments & secrets
+.venv/
+venv/
+ENV/
+env/
+.env
+.env.*
+
+# IDE / Editor
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ML / Training caches & temp outputs
+.matplotlib_cache/
+catboost_info/
+mlruns/
+wandb/
+*.log
+
+# Large datasets (CIC-IDS2017 raw CSVs and 700MB+ processed .npz files)
+data/raw/
+data/processed/
+*.npz
+*.npy
+*.csv
+*.parquet
+*.pcap
+*.pcapng
+
+# Runtime generated live feed
+artifacts/live_traffic_feed.json
+
+# Large non-production model checkpoints (keep artifacts/models/production_model/ and artifacts/logs/)
+artifacts/models/*
+!artifacts/models/production_model/

@@ -1,0 +1,172 @@
+# ==============================================================================
+# AI Cyber Defense: Intrusion Detection & Autonomous Response
+# Unified Training & Hardware Configuration
+# ==============================================================================
+
+hardware:
+  target_gpu_name: "NVIDIA GeForce RTX 3050 Laptop GPU"
+  vram_limit_mb: 4096
+  vram_safe_headroom_mb: 512
+  vram_warning_threshold_pct: 85.0
+  allow_cpu_fallback: true
+  mixed_precision: true
+  initial_batch_size: 512
+  min_batch_size: 64
+  dataloader_num_workers: 0  # 0 recommended for Windows stability
+
+data:
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  
+  # Dataset configurations
+  cic_ids_2017:
+    path: "data/raw/CIC-IDS2017"
+    file_pattern: "*.csv"
+    timestamp_col: "Timestamp"
+    label_col: "Label"
+  
+  cse_cic_ids_2018:
+    path: "data/raw/CSE-CIC-IDS2018"
+    file_pattern: "*.csv"
+    timestamp_col: "Timestamp"
+    label_col: "Label"
+    
+  unsw_nb15:
+    path: "data/raw/UNSW-NB15"
+    file_pattern: "*.csv"
+    label_col: "attack_cat"
+
+preprocessing:
+  classification_mode: "multiclass"  # "multiclass" or "binary"
+  binary_positive_label: "ATTACK"
+  binary_negative_label: "BENIGN"
+  
+  # Identity and leakage-prone columns to eliminate
+  leakage_columns:
+    - "Flow ID"
+    - "Source IP"
+    - "Src IP"
+    - "Destination IP"
+    - "Dst IP"
+    - "Timestamp"
+    - "Source Port"
+    - "Src Port"
+
+  # Network features retained with domain justification
+  retained_network_features:
+    - "Destination Port"
+    - "Dst Port"
+    
+  handle_infinite: true
+  imputation_strategy: "median"
+  remove_exact_duplicates: true
+  resolve_conflicting_duplicates: "drop_conflicts"  # options: drop_conflicts, keep_attack
+  
+  # Validation & Split Protocol
+  # "deduplicated_stratified" or "chronological"
+  evaluation_protocol: "deduplicated_stratified"
+  test_size: 0.15
+  val_size: 0.15
+  random_state: 42
+  
+  # Class imbalance strategy: "class_weight" (preferred for tree/DNN) or "smote_train_only"
+  imbalance_strategy: "class_weight"
+  smote_k_neighbors: 5
+
+models:
+  xgboost:
+    enabled: true
+    tree_method: "hist"
+    device: "cuda"
+    max_bin: 128
+    max_depth: 8
+    learning_rate: 0.05
+    n_estimators: 300
+    subsample: 0.8
+    colsample_bytree: 0.8
+    early_stopping_rounds: 20
+    eval_metric: "mlogloss"
+    random_state: 42
+
+  catboost:
+    enabled: true
+    task_type: "GPU"
+    devices: "0"
+    iterations: 400
+    depth: 7
+    learning_rate: 0.06
+    gpu_ram_part: 0.70  # Keep within 4GB VRAM
+    early_stopping_rounds: 20
+    random_seed: 42
+
+  lightgbm:
+    enabled: true
+    # Auto-detect OpenCL GPU or fallback to fast multithreaded CPU
+    preferred_device: "gpu"
+    fallback_device: "cpu"
+    n_estimators: 300
+    max_depth: -1
+    num_leaves: 63
+    learning_rate: 0.05
+    subsample: 0.8
+    colsample_bytree: 0.8
+    early_stopping_round: 20
+    n_jobs: 8
+    random_state: 42
+
+  dnn:
+    enabled: true
+    device: "cuda"
+    architecture:
+      hidden_layers: [256, 128, 64]
+      dropout_rates: [0.3, 0.3, 0.2]
+      use_batchnorm: true
+    training:
+      epochs: 30
+      initial_lr: 0.001
+      weight_decay: 0.0001
+      lr_scheduler: "ReduceLROnPlateau"
+      patience: 5
+      early_stopping_patience: 8
+      batch_size: 512
+      use_amp: true  # Automatic Mixed Precision float16/float32
+
+  random_forest:
+    enabled: true
+    n_estimators: 50
+    max_depth: 20
+    min_samples_split: 5
+    min_samples_leaf: 2
+    max_features: "sqrt"
+    class_weight: "balanced"
+    n_jobs: -1
+    random_state: 42
+
+  isolation_forest:
+    enabled: true
+    n_estimators: 100
+    max_samples: 50000
+    contamination: 0.01  # Expected anomaly rate in benign calibration
+    random_state: 42
+
+ensemble:
+  enabled: true
+  meta_model: "logistic_regression"
+  cv_folds: 5
+  base_models:
+    - "xgboost"
+    - "catboost"
+    - "lightgbm"
+
+optuna:
+  n_trials: 20
+  timeout_seconds: 1800
+  pruning_enabled: true
+
+artifacts:
+  models_dir: "artifacts/models"
+  preprocessing_dir: "artifacts/preprocessing"
+  metrics_dir: "artifacts/metrics"
+  plots_dir: "artifacts/plots"
+  checkpoints_dir: "artifacts/checkpoints"
+

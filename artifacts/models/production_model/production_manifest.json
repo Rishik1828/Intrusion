@@ -1,0 +1,24 @@
+{
+    "project": "AI Cyber Defense: Intrusion Detection & Autonomous Response",
+    "selected_model": "LightGBM",
+    "model_file": "lightgbm_model.txt",
+    "version": "1.0.0",
+    "selection_mode": "automatic_best_validation",
+    "timestamp": "2026-11-05 21:47:48",
+    "evaluation_summary": {
+        "accuracy": 0.9987,
+        "balanced_accuracy": 0.9324,
+        "macro_f1": 0.9154,
+        "weighted_f1": 0.9987,
+        "throughput_samples_per_sec": 85568.3,
+        "latency_ms_per_sample": 0.0117
+    },
+    "artifacts": [
+        "feature_names.json",
+        "imputation_medians.json",
+        "isolation_forest.joblib",
+        "label_encoder.json",
+        "lightgbm_model.txt",
+        "scaler.joblib"
+    ]
+}

@@ -1,0 +1,14 @@
+{
+    "model": "xgboost",
+    "n_trials": 15,
+    "optimization_time_sec": 312.52,
+    "best_val_macro_f1": 0.7251,
+    "best_hyperparameters": {
+        "max_depth": 11,
+        "learning_rate": 0.05708422091618262,
+        "subsample": 0.6321179684319892,
+        "colsample_bytree": 0.9726598664696904,
+        "reg_alpha": 0.008199331514658863,
+        "reg_lambda": 0.032640077075847596
+    }
+}
