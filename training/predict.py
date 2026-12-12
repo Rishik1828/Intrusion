@@ -1022,10 +1022,79 @@ def dashboard_view():
 
         // Initialize with default preset
         loadPreset('benign');
+
+        // Poll Live Sensor Feed every 2 seconds
+        async function refreshLiveFeed() {
+            try {
+                const res = await fetch('/live-feed');
+                if (!res.ok) return;
+                const data = await res.json();
+                const tbody = document.getElementById('liveFeedBody');
+                if (!tbody) return;
+                if (!data.events || data.events.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="7" style="color:#6b7280; text-align:center; padding:14px;">Waiting for live traffic from live_sensor.py...</td></tr>';
+                    return;
+                }
+                tbody.innerHTML = data.events.slice(0, 15).map(ev => {
+                    const isMal = ev.is_malicious;
+                    const color = isMal ? '#ef4444' : '#10b981';
+                    const risk = ev.overall_risk_score !== undefined && ev.overall_risk_score !== null ? `${ev.overall_risk_score}% (${ev.risk_level || ''})` : '—';
+                    return `
+                        <tr>
+                            <td style="color:#9ca3af;">${ev.timestamp || ''}</td>
+                            <td style="color:#38bdf8;">${ev.source || ''}</td>
+                            <td style="color:#e5e7eb;">${ev.target_port || ''}</td>
+                            <td style="color:${color}; font-weight:700;">${ev.prediction || ''}</td>
+                            <td style="color:#fbbf24;">${ev.attack_severity || 'NONE'}</td>
+                            <td style="color:${color};">${risk}</td>
+                            <td style="color:#c084fc;">${ev.recommended_response || 'Monitor'}</td>
+                        </tr>
+                    `;
+                }).join('');
+            } catch (e) {}
+        }
+        refreshLiveFeed();
+        setInterval(refreshLiveFeed, 2000);
     </script>
+    <div class="panel" style="margin-top: 24px;">
+        <div class="panel-header">
+            <span>📡 Live Sensor Detections (Real-Time 2-PC Feed)</span>
+            <span class="badge-live">AUTO-REFRESH 2s</span>
+        </div>
+        <table class="feat-table">
+            <thead>
+                <tr>
+                    <th>Time</th>
+                    <th>Source IP</th>
+                    <th>Port</th>
+                    <th>Verdict</th>
+                    <th>Severity</th>
+                    <th>Risk Score</th>
+                    <th>Autonomous Action</th>
+                </tr>
+            </thead>
+            <tbody id="liveFeedBody">
+                <tr><td colspan="7" style="color:#6b7280; text-align:center; padding:14px;">Loading live feed...</td></tr>
+            </tbody>
+        </table>
+    </div>
 </body>
 </html>
     """
+
+
+@app.get("/live-feed")
+def get_live_feed():
+    """Return latest live sensor detections written by training/live_sensor.py."""
+    feed_path = Path("artifacts/live_traffic_feed.json")
+    if not feed_path.exists():
+        return {"events": []}
+    try:
+        with open(feed_path, "r", encoding="utf-8") as f:
+            events = json.load(f)
+        return {"events": list(reversed(events))}
+    except Exception:
+        return {"events": []}
 
 
 @app.get("/health")

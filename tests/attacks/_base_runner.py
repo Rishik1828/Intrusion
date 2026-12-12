@@ -4,6 +4,7 @@ Avoids duplicating inference, risk scoring, SHAP reporting, and assertion logic
 across all 15 attack/benign test files.
 """
 
+import argparse
 import sys
 from pathlib import Path
 from typing import Dict, Any, List
@@ -13,6 +14,24 @@ if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
 from training.predict import IntrusionPredictor
+
+CLASS_TO_LIVE_MODE = {
+    "BENIGN": "benign",
+    "Bot": "bot",
+    "DDoS": "ddos",
+    "DoS GoldenEye": "dos-goldeneye",
+    "DoS Hulk": "dos-hulk",
+    "DoS Slowhttptest": "dos-slowhttptest",
+    "DoS slowloris": "dos-slowloris",
+    "FTP-Patator": "ftp-patator",
+    "Heartbleed": "heartbleed",
+    "Infiltration": "infiltration",
+    "PortScan": "portscan",
+    "SSH-Patator": "ssh-patator",
+    "Web Attack - Brute Force": "web-bruteforce",
+    "Web Attack - Sql Injection": "sqli",
+    "Web Attack - XSS": "xss",
+}
 
 _PREDICTOR = None
 
@@ -29,7 +48,22 @@ def run_class_tests(
     overview: str,
     patterns: List[Dict[str, Any]],
 ) -> bool:
-    """Run all patterns for a single class, print full specs + SHAP, and return True if all pass."""
+    """Run offline pattern tests OR live network attack if --target <IP> is provided."""
+    parser = argparse.ArgumentParser(add_help=False)
+    parser.add_argument("--target", default=None, help="Target IP running live_sensor.py")
+    parser.add_argument("--rate", type=int, default=50, help="Packet rate for DDoS")
+    args, _ = parser.parse_known_args()
+
+    if args.target:
+        from tools.attacker_sim import MODE_DISPATCH
+        mode = CLASS_TO_LIVE_MODE.get(target_class)
+        if not mode or mode not in MODE_DISPATCH:
+            print(f"[!] No live attack mode mapped for {target_class}")
+            return False
+        print(f"\n[LIVE ATTACK] Sending '{target_class}' ({mode}) to {args.target} ...")
+        MODE_DISPATCH[mode](args.target, args.rate)
+        return True
+
     predictor = get_predictor()
     print("\n" + "=" * 88)
     print(f"TEST SUITE: {target_class} ({len(patterns)} Patterns)")
